@@ -1,0 +1,19 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+site:
+  title: Oracle Cloud, Grafana, Influx
+  structure:
+    - type: section
+      key: section-1
+      title: Oracle VM, Grafana a Influx
+      path: instalace-oracle-vm-grafana-a-influx
+      description: ""
+      default: true
+      children:
+        - type: space
+          key: space-1
+          title: Oracle VM, Grafana a Influx
+          path: instalace-oracle-vm-grafana-a-influx
+          default: true
+          draft: true
+          content:
+            directory: ./instalace-oracle-vm-grafana-a-influx
