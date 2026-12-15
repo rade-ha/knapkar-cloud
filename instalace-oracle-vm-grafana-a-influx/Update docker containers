@@ -7,11 +7,17 @@ Your data and settings remain safe during this process as long as they are store
 Method 1: Using Docker Compose (Recommended)
 
 If you manage your containers with a docker-compose.yml file, navigate to the directory containing that file and run two commands:
+
 1. Pull the latest images:bash
+
 docker compose pull
+
 Při použití kódu buďte obezřetní.
+
 2. Recreate and restart the containers:bash
+
 docker compose up -d
+
 Při použití kódu buďte obezřetní.
 (Docker Compose automatically detects which images changed and only recreates those specific containers.)
 To update only one specific service in a Compose file, add the service name to the end of both commands (e.g., docker compose pull nginx followed by docker compose up -d nginx)
