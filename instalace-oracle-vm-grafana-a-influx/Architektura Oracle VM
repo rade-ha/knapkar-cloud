@@ -25,7 +25,7 @@
 #### 3. Stávající napojená zařízení
 - **2× Home Assistant** (Doma + Chata za Cloudflare Zero-Trust tunely):
   - Posílají data ze senzorů do InfluxDB (`https://influx.knapkar.cloud`).
-  - Každou 1 minutu volají přes `rest_command` Push URL do Uptime Kuma (`https://knapkar.cloud<TOKEN>?status=up&msg=OK&ping=`).
+  - Každou 1 minutu volají přes `rest_command` Push URL do Uptime Kuma (`https://status.knapkar.cloud<TOKEN>?status=up&msg=OK&ping=`).
 - **MikroTik routery (RouterOS 7):**
   - Přes `System -> Scheduler` (interval 1m) volají `/tool fetch` na Push URL v Uptime Kuma (`keep-result=no`).
 - **Domácí NAS:** Lokální úložiště v síti (zatím bez napojení na monitoring/reporty).
