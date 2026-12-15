@@ -1,7 +1,5 @@
 ### KONTEXT MÉ INFRASTRUKTURY (ORACLE VM + CLOUDFLARE + HOMELAB)
 
-Používám tuto hotovou infrastrukturu a chci do ní přidat další integraci / monitoring (viz můj dotaz na konci):
-
 #### 1. Server a Docker Stack (Oracle Cloud VM)
 - **Hardware & OS:** Oracle Cloud Always Free Ampere ARM (`VM.Standard.A1.Flex`, `linux/arm64`), Ubuntu, SSH přístup jako `root`.
 - **Adresář projektu:** `/root/ha-metrics`
@@ -14,10 +12,10 @@ Používám tuto hotovou infrastrukturu a chci do ní přidat další integraci 
 
 #### 2. Domény, Síť a Zabezpečení (Cloudflare Zero Trust)
 - **Doména:** `knapkar.cloud` (hlavní doména míří na jiný server; služby na Oracle VM běží na subdoménách přes Cloudflare Proxy):
-  - `https://knapkar.cloud` -> Grafana
-  - `https://knapkar.cloud` -> InfluxDB v2
-  - `https://knapkar.cloud` -> Uptime Kuma v2
-  - `https://knapkar.cloud` -> Homepage
+  - `https://grafana.knapkar.cloud` -> Grafana
+  - `https://influx.knapkar.cloud` -> InfluxDB v2
+  - `https://uptime-kuma.knapkar.cloud` -> Uptime Kuma v2
+  - `https://home.knapkar.cloud` -> Homepage
 - **Cloudflare Zero Trust Access:**
   - Všechna 4 webová rozhraní jsou zamčená politikou **Allow -> Email + Require: WARP** (přístup jen ze zařízení se spuštěným Cloudflare WARP klientem).
   - **API výjimky (Bypass -> Everyone):**
@@ -26,12 +24,8 @@ Používám tuto hotovou infrastrukturu a chci do ní přidat další integraci 
 
 #### 3. Stávající napojená zařízení
 - **2× Home Assistant** (Doma + Chata za Cloudflare Zero-Trust tunely):
-  - Posílají data ze senzorů do InfluxDB (`https://knapkar.cloud`).
+  - Posílají data ze senzorů do InfluxDB (`https://influx.knapkar.cloud`).
   - Každou 1 minutu volají přes `rest_command` Push URL do Uptime Kuma (`https://knapkar.cloud<TOKEN>?status=up&msg=OK&ping=`).
 - **MikroTik routery (RouterOS 7):**
   - Přes `System -> Scheduler` (interval 1m) volají `/tool fetch` na Push URL v Uptime Kuma (`keep-result=no`).
 - **Domácí NAS:** Lokální úložiště v síti (zatím bez napojení na monitoring/reporty).
-
----
-**MŮJ NOVÝ ÚKOL / DOTAZ:**
-[Sem dopište svůj konkrétní požadavek – např. jak napojit reporty záloh z NASu do Uptime Kuma / InfluxDB...]
