@@ -14,7 +14,7 @@
 - **Doména:** `knapkar.cloud` (hlavní doména míří na jiný server; služby na Oracle VM běží na subdoménách přes Cloudflare Proxy):
   - `https://grafana.knapkar.cloud` -> Grafana
   - `https://influx.knapkar.cloud` -> InfluxDB v2
-  - `https://uptime-kuma.knapkar.cloud` -> Uptime Kuma v2
+  - `https://status.knapkar.cloud` -> Uptime Kuma v2
   - `https://home.knapkar.cloud` -> Homepage
 - **Cloudflare Zero Trust Access:**
   - Všechna 4 webová rozhraní jsou zamčená politikou **Allow -> Email + Require: WARP** (přístup jen ze zařízení se spuštěným Cloudflare WARP klientem).
