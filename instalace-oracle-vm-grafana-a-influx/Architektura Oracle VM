@@ -1,0 +1,37 @@
+### KONTEXT MÉ INFRASTRUKTURY (ORACLE VM + CLOUDFLARE + HOMELAB)
+
+Používám tuto hotovou infrastrukturu a chci do ní přidat další integraci / monitoring (viz můj dotaz na konci):
+
+#### 1. Server a Docker Stack (Oracle Cloud VM)
+- **Hardware & OS:** Oracle Cloud Always Free Ampere ARM (`VM.Standard.A1.Flex`, `linux/arm64`), Ubuntu, SSH přístup jako `root`.
+- **Adresář projektu:** `/root/ha-metrics`
+- **Běžící kontejnery (`docker-compose.yml`):**
+  1. `caddy` (`caddy:latest`) – reverzní proxy (porty 80, 443), automatické SSL.
+  2. `influxdb` (`influxdb:2`, verze v2.10.1) – interní port `8086`, organizace `myhome`, buckety: `homeassistant` (HA Doma), `ha_chata` (HA Chata).
+  3. `grafana` (`grafana/grafana-oss:latest`) – interní port `3000`, napojena na InfluxDB přes Flux (`http://influxdb:8086`).
+  4. `uptime-kuma` (`louislam/uptime-kuma:2`) – interní port `3001`, notifikace nastavené na Telegram, aktivní Status Page se slugem `default`.
+  5. `homepage` (`ghcr.io/gethomepage/homepage:latest`) – interní port `3000`, konfigurace v `/root/ha-metrics/homepage-config/` (`services.yaml`, `widgets.yaml`).
+
+#### 2. Domény, Síť a Zabezpečení (Cloudflare Zero Trust)
+- **Doména:** `knapkar.cloud` (hlavní doména míří na jiný server; služby na Oracle VM běží na subdoménách přes Cloudflare Proxy):
+  - `https://knapkar.cloud` -> Grafana
+  - `https://knapkar.cloud` -> InfluxDB v2
+  - `https://knapkar.cloud` -> Uptime Kuma v2
+  - `https://knapkar.cloud` -> Homepage
+- **Cloudflare Zero Trust Access:**
+  - Všechna 4 webová rozhraní jsou zamčená politikou **Allow -> Email + Require: WARP** (přístup jen ze zařízení se spuštěným Cloudflare WARP klientem).
+  - **API výjimky (Bypass -> Everyone):**
+    - `status.knapkar.cloud` s Path `api/push/*` (pro Push heartbeaty do Uptime Kuma)
+    - `influx.knapkar.cloud` s Path `api/v2/write` (pro zápis dat do InfluxDB)
+
+#### 3. Stávající napojená zařízení
+- **2× Home Assistant** (Doma + Chata za Cloudflare Zero-Trust tunely):
+  - Posílají data ze senzorů do InfluxDB (`https://knapkar.cloud`).
+  - Každou 1 minutu volají přes `rest_command` Push URL do Uptime Kuma (`https://knapkar.cloud<TOKEN>?status=up&msg=OK&ping=`).
+- **MikroTik routery (RouterOS 7):**
+  - Přes `System -> Scheduler` (interval 1m) volají `/tool fetch` na Push URL v Uptime Kuma (`keep-result=no`).
+- **Domácí NAS:** Lokální úložiště v síti (zatím bez napojení na monitoring/reporty).
+
+---
+**MŮJ NOVÝ ÚKOL / DOTAZ:**
+[Sem dopište svůj konkrétní požadavek – např. jak napojit reporty záloh z NASu do Uptime Kuma / InfluxDB...]
